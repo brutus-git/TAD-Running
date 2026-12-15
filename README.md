@@ -30,7 +30,7 @@ It pulls from the Garmin Personal API first (through Tim's Mac, so the Mac must 
 plus TrainingPeaks (via Chrome) and the TrainingPeaks calendar feed. It does two separate commits:
 
 1. **Illness check:** runs `scripts/illness_check.py` and commits only `illness-1mcyzk90.json`.
-2. **Dashboard refresh:** rewrites `data.json` and the dashboard's factual numbers, and commits those.
+2. **Dashboard refresh:** rewrites `data.json`, the dashboard's numbers and plan cards, and its written commentary (plan, load, recovery, races), and commits those.
 
 A failure in one part doesn't block the other. GitHub Pages republishes about a minute after each push. Tim can also ask Claude for a refresh at any time.
 
