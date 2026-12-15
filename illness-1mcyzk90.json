@@ -1,458 +1,465 @@
 {
- "updated": "2026-12-14",
- "generated_at": "2026-12-14T17:13:57Z",
- "night": "2026-12-14",
- "synced": true,
- "score": 6,
- "band": "Clear",
- "used": 3,
- "flags": 0,
- "raw": 0.1186,
- "mult": 0.5,
- "advice": "Train as planned today.",
- "two_high": false,
- "prior": {
-  "night": "2026-12-13",
-  "score": 57,
-  "band": "Elevated",
+  "updated": "2026-12-15",
+  "generated_at": "2026-12-15T17:13:58Z",
+  "night": "2026-12-15",
+  "synced": true,
+  "score": 16,
+  "band": "Clear",
   "used": 3,
-  "flags": 2,
-  "raw": 0.5718,
-  "mult": 1.0
- },
- "metrics": [
-  {
-   "key": "rhr",
-   "name": "Resting heart rate",
-   "unit": "bpm",
-   "weight": 30,
-   "range": 7.0,
-   "direction": "up",
-   "available": true,
-   "last": 57.0,
-   "baseline": 55.29,
-   "diff": 1.71,
-   "dev": 0.2449,
-   "flagged": false,
-   "days": 15,
-   "reason": ""
+  "flags": 1,
+  "raw": 0.2717,
+  "mult": 0.6,
+  "advice": "Train as planned today.",
+  "two_high": false,
+  "prior": {
+    "night": "2026-12-14",
+    "score": 6,
+    "band": "Clear",
+    "used": 3,
+    "flags": 0,
+    "raw": 0.1186,
+    "mult": 0.5
   },
-  {
-   "key": "hrv",
-   "name": "Overnight HRV",
-   "unit": "ms",
-   "weight": 25,
-   "range": 15.0,
-   "direction": "down",
-   "available": true,
-   "last": 52.0,
-   "baseline": 52.57,
-   "diff": -0.57,
-   "dev": 0.0381,
-   "flagged": false,
-   "days": 15,
-   "reason": ""
-  },
-  {
-   "key": "resp",
-   "name": "Sleeping respiration",
-   "unit": "br/min",
-   "weight": 25,
-   "range": 3.0,
-   "direction": "up",
-   "available": true,
-   "last": 15.0,
-   "baseline": 14.86,
-   "diff": 0.14,
-   "dev": 0.0476,
-   "flagged": false,
-   "days": 15,
-   "reason": ""
-  },
-  {
-   "key": "spo2",
-   "name": "Overnight blood oxygen",
-   "unit": "%",
-   "weight": 20,
-   "range": 3.0,
-   "direction": "down",
-   "available": false,
-   "last": null,
-   "baseline": null,
-   "diff": null,
-   "dev": null,
-   "flagged": false,
-   "days": 0,
-   "reason": "No overnight SpO2 from the watch (Pulse Ox is off)."
+  "metrics": [
+    {
+      "key": "rhr",
+      "name": "Resting heart rate",
+      "unit": "bpm",
+      "weight": 30,
+      "range": 7.0,
+      "direction": "up",
+      "available": true,
+      "last": 57.0,
+      "baseline": 55.43,
+      "diff": 1.57,
+      "dev": 0.2245,
+      "flagged": false,
+      "days": 15,
+      "reason": ""
+    },
+    {
+      "key": "hrv",
+      "name": "Overnight HRV",
+      "unit": "ms",
+      "weight": 25,
+      "range": 15.0,
+      "direction": "down",
+      "available": true,
+      "last": 45.0,
+      "baseline": 53.29,
+      "diff": -8.29,
+      "dev": 0.5524,
+      "flagged": true,
+      "days": 15,
+      "reason": ""
+    },
+    {
+      "key": "resp",
+      "name": "Sleeping respiration",
+      "unit": "br/min",
+      "weight": 25,
+      "range": 3.0,
+      "direction": "up",
+      "available": true,
+      "last": 15.0,
+      "baseline": 14.86,
+      "diff": 0.14,
+      "dev": 0.0476,
+      "flagged": false,
+      "days": 15,
+      "reason": ""
+    },
+    {
+      "key": "spo2",
+      "name": "Overnight blood oxygen",
+      "unit": "%",
+      "weight": 20,
+      "range": 3.0,
+      "direction": "down",
+      "available": false,
+      "last": null,
+      "baseline": null,
+      "diff": null,
+      "dev": null,
+      "flagged": false,
+      "days": 0,
+      "reason": "No overnight SpO2 from the watch (Pulse Ox is off)."
+    }
+  ],
+  "missing": [
+    "Overnight blood oxygen"
+  ],
+  "history": [
+    {
+      "date": "2026-10-25",
+      "score": 4,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-26",
+      "score": 0,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-27",
+      "score": 5,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-28",
+      "score": 4,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-29",
+      "score": 11,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-30",
+      "score": 8,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-10-31",
+      "score": 15,
+      "band": "Clear",
+      "used": 2,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-01",
+      "score": 3,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-02",
+      "score": 27,
+      "band": "Watch",
+      "used": 2,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-03",
+      "score": 7,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-04",
+      "score": 2,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-05",
+      "score": 2,
+      "band": "Clear",
+      "used": 2,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-06",
+      "score": 30,
+      "band": "Watch",
+      "used": 2,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-07",
+      "score": 18,
+      "band": "Clear",
+      "used": 2,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-08",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-09",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-10",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-11",
+      "score": 13,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-12",
+      "score": 6,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-13",
+      "score": 3,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-14",
+      "score": 26,
+      "band": "Watch",
+      "used": 3,
+      "flags": 2
+    },
+    {
+      "date": "2026-11-15",
+      "score": 7,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-16",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-17",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-18",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-19",
+      "score": 19,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-20",
+      "score": 59,
+      "band": "Elevated",
+      "used": 3,
+      "flags": 3
+    },
+    {
+      "date": "2026-11-21",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-22",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-23",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-24",
+      "score": 8,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-25",
+      "score": 30,
+      "band": "Watch",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-26",
+      "score": 16,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-27",
+      "score": 10,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-28",
+      "score": 10,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-11-29",
+      "score": 21,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-11-30",
+      "score": 42,
+      "band": "Watch",
+      "used": 3,
+      "flags": 2
+    },
+    {
+      "date": "2026-12-01",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-02",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-03",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-04",
+      "score": 15,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-12-05",
+      "score": 38,
+      "band": "Watch",
+      "used": 3,
+      "flags": 2
+    },
+    {
+      "date": "2026-12-06",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-07",
+      "score": 5,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-08",
+      "score": 4,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-10",
+      "score": 3,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-11",
+      "score": 11,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    },
+    {
+      "date": "2026-12-12",
+      "score": 1,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-13",
+      "score": 57,
+      "band": "Elevated",
+      "used": 3,
+      "flags": 2
+    },
+    {
+      "date": "2026-12-14",
+      "score": 6,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
+    },
+    {
+      "date": "2026-12-15",
+      "score": 16,
+      "band": "Clear",
+      "used": 3,
+      "flags": 1
+    }
+  ],
+  "method": {
+    "baseline": "Mean of the 7 nights before last night, last night excluded.",
+    "flag_at": 0.35,
+    "multiplier": "x0.5 no flags, x0.6 one, x1.0 two, x1.15 three, x1.3 four",
+    "bands": "0-24 Clear, 25-44 Watch, 45-64 Elevated, 65-84 High, 85-100 Very likely",
+    "source": "Garmin Personal API (HRV, daily resting HR, sleep respiration)"
   }
- ],
- "missing": [
-  "Overnight blood oxygen"
- ],
- "history": [
-  {
-   "date": "2026-10-25",
-   "score": 4,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-26",
-   "score": 0,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-27",
-   "score": 5,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-28",
-   "score": 4,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-29",
-   "score": 11,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-30",
-   "score": 8,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-10-31",
-   "score": 15,
-   "band": "Clear",
-   "used": 2,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-01",
-   "score": 3,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-02",
-   "score": 27,
-   "band": "Watch",
-   "used": 2,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-03",
-   "score": 7,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-04",
-   "score": 2,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-05",
-   "score": 2,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-06",
-   "score": 30,
-   "band": "Watch",
-   "used": 2,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-07",
-   "score": 18,
-   "band": "Clear",
-   "used": 2,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-08",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-09",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-10",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-11",
-   "score": 13,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-12",
-   "score": 6,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-13",
-   "score": 3,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-14",
-   "score": 26,
-   "band": "Watch",
-   "used": 3,
-   "flags": 2
-  },
-  {
-   "date": "2026-11-15",
-   "score": 7,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-16",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-17",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-18",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-19",
-   "score": 19,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-20",
-   "score": 59,
-   "band": "Elevated",
-   "used": 3,
-   "flags": 3
-  },
-  {
-   "date": "2026-11-21",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-22",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-23",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-24",
-   "score": 8,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-25",
-   "score": 30,
-   "band": "Watch",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-26",
-   "score": 16,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-27",
-   "score": 10,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-28",
-   "score": 10,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-11-29",
-   "score": 21,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-11-30",
-   "score": 42,
-   "band": "Watch",
-   "used": 3,
-   "flags": 2
-  },
-  {
-   "date": "2026-12-01",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-02",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-03",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-04",
-   "score": 15,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-12-05",
-   "score": 38,
-   "band": "Watch",
-   "used": 3,
-   "flags": 2
-  },
-  {
-   "date": "2026-12-06",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-07",
-   "score": 5,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-08",
-   "score": 4,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-09",
-   "score": 0,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-10",
-   "score": 3,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-11",
-   "score": 11,
-   "band": "Clear",
-   "used": 3,
-   "flags": 1
-  },
-  {
-   "date": "2026-12-12",
-   "score": 1,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  },
-  {
-   "date": "2026-12-13",
-   "score": 57,
-   "band": "Elevated",
-   "used": 3,
-   "flags": 2
-  },
-  {
-   "date": "2026-12-14",
-   "score": 6,
-   "band": "Clear",
-   "used": 3,
-   "flags": 0
-  }
- ],
- "method": {
-  "baseline": "Mean of the 7 nights before last night, last night excluded.",
-  "flag_at": 0.35,
-  "multiplier": "x0.5 no flags, x0.6 one, x1.0 two, x1.15 three, x1.3 four",
-  "bands": "0-24 Clear, 25-44 Watch, 45-64 Elevated, 65-84 High, 85-100 Very likely",
-  "source": "Garmin Personal API (HRV, daily resting HR, sleep respiration)"
- }
 }
