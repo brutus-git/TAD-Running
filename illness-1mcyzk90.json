@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-15",
-  "generated_at": "2026-12-15T17:13:58Z",
-  "night": "2026-12-15",
+  "updated": "2026-12-16",
+  "generated_at": "2026-12-16T17:14:11Z",
+  "night": "2026-12-16",
   "synced": true,
-  "score": 16,
+  "score": 5,
   "band": "Clear",
   "used": 3,
-  "flags": 1,
-  "raw": 0.2717,
-  "mult": 0.6,
+  "flags": 0,
+  "raw": 0.0982,
+  "mult": 0.5,
   "advice": "Train as planned today.",
   "two_high": false,
   "prior": {
-    "night": "2026-12-14",
-    "score": 6,
+    "night": "2026-12-15",
+    "score": 16,
     "band": "Clear",
     "used": 3,
-    "flags": 0,
-    "raw": 0.1186,
-    "mult": 0.5
+    "flags": 1,
+    "raw": 0.2717,
+    "mult": 0.6
   },
   "metrics": [
     {
@@ -29,10 +29,10 @@
       "range": 7.0,
       "direction": "up",
       "available": true,
-      "last": 57.0,
-      "baseline": 55.43,
-      "diff": 1.57,
-      "dev": 0.2245,
+      "last": 55.0,
+      "baseline": 56.0,
+      "diff": -1.0,
+      "dev": 0.0,
       "flagged": false,
       "days": 15,
       "reason": ""
@@ -45,11 +45,11 @@
       "range": 15.0,
       "direction": "down",
       "available": true,
-      "last": 45.0,
-      "baseline": 53.29,
-      "diff": -8.29,
-      "dev": 0.5524,
-      "flagged": true,
+      "last": 48.0,
+      "baseline": 52.0,
+      "diff": -4.0,
+      "dev": 0.2667,
+      "flagged": false,
       "days": 15,
       "reason": ""
     },
@@ -453,6 +453,13 @@
       "band": "Clear",
       "used": 3,
       "flags": 1
+    },
+    {
+      "date": "2026-12-16",
+      "score": 5,
+      "band": "Clear",
+      "used": 3,
+      "flags": 0
     }
   ],
   "method": {
