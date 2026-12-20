@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-19",
- "generated_at": "2026-12-19T17:14:28Z",
- "night": "2026-12-19",
+ "updated": "2026-12-20",
+ "generated_at": "2026-12-20T17:14:21Z",
+ "night": "2026-12-20",
  "synced": true,
- "score": 0,
- "band": "Clear",
+ "score": 52,
+ "band": "Elevated",
  "used": 3,
- "flags": 0,
- "raw": 0.0,
- "mult": 0.5,
- "advice": "Train as planned today.",
+ "flags": 2,
+ "raw": 0.5208,
+ "mult": 1.0,
+ "advice": "Keep it easy today: Zone 2 only, no intervals or long run.",
  "two_high": false,
  "prior": {
-  "night": "2026-12-18",
-  "score": 16,
+  "night": "2026-12-19",
+  "score": 0,
   "band": "Clear",
   "used": 3,
   "flags": 0,
-  "raw": 0.3129,
+  "raw": 0.0,
   "mult": 0.5
  },
  "metrics": [
@@ -29,11 +29,11 @@
    "range": 7.0,
    "direction": "up",
    "available": true,
-   "last": 56.0,
-   "baseline": 56.86,
-   "diff": -0.86,
-   "dev": 0.0,
-   "flagged": false,
+   "last": 61.0,
+   "baseline": 57.0,
+   "diff": 4.0,
+   "dev": 0.5714,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -45,11 +45,11 @@
    "range": 15.0,
    "direction": "down",
    "available": true,
-   "last": 63.0,
-   "baseline": 48.29,
-   "diff": 14.71,
-   "dev": 0.0,
-   "flagged": false,
+   "last": 38.0,
+   "baseline": 48.43,
+   "diff": -10.43,
+   "dev": 0.6952,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -61,10 +61,10 @@
    "range": 3.0,
    "direction": "up",
    "available": true,
-   "last": 15.0,
+   "last": 16.0,
    "baseline": 15.14,
-   "diff": -0.14,
-   "dev": 0.0,
+   "diff": 0.86,
+   "dev": 0.2857,
    "flagged": false,
    "days": 15,
    "reason": ""
@@ -83,7 +83,7 @@
    "dev": null,
    "flagged": false,
    "days": 1,
-   "reason": "Fewer than 4 nights of data in the last 15."
+   "reason": "No overnight SpO2 from the watch last night."
   }
  ],
  "missing": [
@@ -481,6 +481,13 @@
    "band": "Clear",
    "used": 3,
    "flags": 0
+  },
+  {
+   "date": "2026-12-20",
+   "score": 52,
+   "band": "Elevated",
+   "used": 3,
+   "flags": 2
   }
  ],
  "method": {
