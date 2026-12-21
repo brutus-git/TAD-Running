@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-20",
- "generated_at": "2026-12-20T17:14:21Z",
- "night": "2026-12-20",
+ "updated": "2026-12-21",
+ "generated_at": "2026-12-21T17:13:53Z",
+ "night": "2026-12-21",
  "synced": true,
- "score": 52,
- "band": "Elevated",
+ "score": 38,
+ "band": "Watch",
  "used": 3,
  "flags": 2,
- "raw": 0.5208,
+ "raw": 0.3775,
  "mult": 1.0,
- "advice": "Keep it easy today: Zone 2 only, no intervals or long run.",
+ "advice": "Train as planned, but hold back on intensity and look again tomorrow.",
  "two_high": false,
  "prior": {
-  "night": "2026-12-19",
-  "score": 0,
-  "band": "Clear",
+  "night": "2026-12-20",
+  "score": 52,
+  "band": "Elevated",
   "used": 3,
-  "flags": 0,
-  "raw": 0.0,
-  "mult": 0.5
+  "flags": 2,
+  "raw": 0.5208,
+  "mult": 1.0
  },
  "metrics": [
   {
@@ -30,9 +30,9 @@
    "direction": "up",
    "available": true,
    "last": 61.0,
-   "baseline": 57.0,
-   "diff": 4.0,
-   "dev": 0.5714,
+   "baseline": 57.29,
+   "diff": 3.71,
+   "dev": 0.5306,
    "flagged": true,
    "days": 15,
    "reason": ""
@@ -45,11 +45,11 @@
    "range": 15.0,
    "direction": "down",
    "available": true,
-   "last": 38.0,
-   "baseline": 48.43,
-   "diff": -10.43,
-   "dev": 0.6952,
-   "flagged": true,
+   "last": 54.0,
+   "baseline": 48.29,
+   "diff": 5.71,
+   "dev": 0.0,
+   "flagged": false,
    "days": 15,
    "reason": ""
   },
@@ -61,11 +61,11 @@
    "range": 3.0,
    "direction": "up",
    "available": true,
-   "last": 16.0,
-   "baseline": 15.14,
-   "diff": 0.86,
-   "dev": 0.2857,
-   "flagged": false,
+   "last": 17.0,
+   "baseline": 15.29,
+   "diff": 1.71,
+   "dev": 0.5714,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -82,8 +82,8 @@
    "diff": null,
    "dev": null,
    "flagged": false,
-   "days": 1,
-   "reason": "No overnight SpO2 from the watch last night."
+   "days": 0,
+   "reason": "No overnight SpO2 from the watch (Pulse Ox is off)."
   }
  ],
  "missing": [
@@ -486,6 +486,13 @@
    "date": "2026-12-20",
    "score": 52,
    "band": "Elevated",
+   "used": 3,
+   "flags": 2
+  },
+  {
+   "date": "2026-12-21",
+   "score": 38,
+   "band": "Watch",
    "used": 3,
    "flags": 2
   }
