@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-28",
- "generated_at": "2026-12-28T17:14:19Z",
- "night": "2026-12-28",
+ "updated": "2026-12-29",
+ "generated_at": "2026-12-29T17:14:01Z",
+ "night": "2026-12-29",
  "synced": true,
- "score": 4,
- "band": "Clear",
+ "score": 70,
+ "band": "High",
  "used": 3,
- "flags": 0,
- "raw": 0.0765,
- "mult": 0.5,
- "advice": "Train as planned today.",
+ "flags": 3,
+ "raw": 0.6059,
+ "mult": 1.15,
+ "advice": "Rest today: skip the run and put sleep and fluids first.",
  "two_high": false,
  "prior": {
-  "night": "2026-12-27",
-  "score": 42,
-  "band": "Watch",
+  "night": "2026-12-28",
+  "score": 4,
+  "band": "Clear",
   "used": 3,
-  "flags": 2,
-  "raw": 0.4226,
-  "mult": 1.0
+  "flags": 0,
+  "raw": 0.0765,
+  "mult": 0.5
  },
  "metrics": [
   {
@@ -29,11 +29,11 @@
    "range": 7.0,
    "direction": "up",
    "available": true,
-   "last": 56.0,
-   "baseline": 54.57,
-   "diff": 1.43,
-   "dev": 0.2041,
-   "flagged": false,
+   "last": 59.0,
+   "baseline": 54.86,
+   "diff": 4.14,
+   "dev": 0.5918,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -45,11 +45,11 @@
    "range": 15.0,
    "direction": "down",
    "available": true,
-   "last": 57.0,
-   "baseline": 56.29,
-   "diff": 0.71,
-   "dev": 0.0,
-   "flagged": false,
+   "last": 44.0,
+   "baseline": 56.71,
+   "diff": -12.71,
+   "dev": 0.8476,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -61,11 +61,11 @@
    "range": 3.0,
    "direction": "up",
    "available": true,
-   "last": 16.0,
-   "baseline": 16.0,
-   "diff": 0.0,
-   "dev": 0.0,
-   "flagged": false,
+   "last": 17.0,
+   "baseline": 15.86,
+   "diff": 1.14,
+   "dev": 0.381,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -90,13 +90,6 @@
   "Overnight blood oxygen"
  ],
  "history": [
-  {
-   "date": "2026-10-30",
-   "score": 8,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
   {
    "date": "2026-10-31",
    "score": 15,
@@ -509,6 +502,13 @@
    "band": "Clear",
    "used": 3,
    "flags": 0
+  },
+  {
+   "date": "2026-12-29",
+   "score": 70,
+   "band": "High",
+   "used": 3,
+   "flags": 3
   }
  ],
  "method": {
