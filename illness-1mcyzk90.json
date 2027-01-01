@@ -1,24 +1,24 @@
 {
  "updated": "2026-12-31",
- "generated_at": "2026-12-31T17:14:15Z",
- "night": "2026-12-30",
- "synced": false,
- "score": 0,
+ "generated_at": "2027-01-01T04:14:06Z",
+ "night": "2026-12-31",
+ "synced": true,
+ "score": 15,
  "band": "Clear",
  "used": 3,
- "flags": 0,
- "raw": 0.0,
- "mult": 0.5,
+ "flags": 1,
+ "raw": 0.2466,
+ "mult": 0.6,
  "advice": "Train as planned today.",
  "two_high": false,
  "prior": {
-  "night": "2026-12-29",
-  "score": 39,
-  "band": "Watch",
+  "night": "2026-12-30",
+  "score": 0,
+  "band": "Clear",
   "used": 3,
-  "flags": 2,
-  "raw": 0.3916,
-  "mult": 1.0
+  "flags": 0,
+  "raw": 0.0,
+  "mult": 0.5
  },
  "metrics": [
   {
@@ -29,10 +29,10 @@
    "range": 7.0,
    "direction": "up",
    "available": true,
-   "last": 53.0,
-   "baseline": 55.57,
-   "diff": -2.57,
-   "dev": 0.0,
+   "last": 57.0,
+   "baseline": 55.29,
+   "diff": 1.71,
+   "dev": 0.2449,
    "flagged": false,
    "days": 15,
    "reason": ""
@@ -45,11 +45,11 @@
    "range": 15.0,
    "direction": "down",
    "available": true,
-   "last": 69.0,
-   "baseline": 52.57,
-   "diff": 16.43,
-   "dev": 0.0,
-   "flagged": false,
+   "last": 47.0,
+   "baseline": 54.43,
+   "diff": -7.43,
+   "dev": 0.4952,
+   "flagged": true,
    "days": 15,
    "reason": ""
   },
@@ -61,9 +61,9 @@
    "range": 3.0,
    "direction": "up",
    "available": true,
-   "last": 15.0,
-   "baseline": 16.14,
-   "diff": -1.14,
+   "last": 16.0,
+   "baseline": 16.0,
+   "diff": 0.0,
    "dev": 0.0,
    "flagged": false,
    "days": 15,
@@ -90,13 +90,6 @@
   "Overnight blood oxygen"
  ],
  "history": [
-  {
-   "date": "2026-11-01",
-   "score": 3,
-   "band": "Clear",
-   "used": 2,
-   "flags": 0
-  },
   {
    "date": "2026-11-02",
    "score": 27,
@@ -509,6 +502,13 @@
    "band": "Clear",
    "used": 3,
    "flags": 0
+  },
+  {
+   "date": "2026-12-31",
+   "score": 15,
+   "band": "Clear",
+   "used": 3,
+   "flags": 1
   }
  ],
  "method": {
