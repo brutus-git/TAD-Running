@@ -443,6 +443,8 @@
     <div class="races">
             <div class="race-row up"><div class="rd">Jan 10<br>2027</div><div class="rn"><b>SKECHERS Hot Chocolate 15K</b> <span class="btag">B race</span><div class="rx">Golden Gate Park (start/finish by the Music Concourse) · 15K start 8:10 AM · 14 wks before Vienna</div></div><div class="rt">15K<small>9.3 mi</small></div></div>
       <div class="race-row up"><div class="rd">Feb 7<br>2027</div><div class="rn"><b>San Francisco Half Marathon</b> <span class="btag">B race</span><div class="rx">Golden Gate Park + Great Highway · mostly flat · 10 wks before Vienna · start time TBA (8:00 AM in 2026)</div></div><div class="rt">13.1<small>half</small></div></div>
+      <div class="race-row up"><div class="rd">Apr 18<br>2027</div><div class="rn"><b>Vienna City Marathon</b> <span class="btag">A race</span><div class="rx">The goal · first full marathon · 9:00 AM start</div></div><div class="rt">26.2<small>full</small></div></div>
+      <div class="race-row up"><div class="rd">Oct 17<br>2027</div><div class="rn"><b>Detroit Free Press Marathon</b><div class="rx">International course into Windsor, Canada and back · 7:00 AM start · 26 wks after Vienna</div></div><div class="rt">26.2<small>full</small></div></div>
       <div class="race-row"><div class="rd">Nov 26<br>2026</div><div class="rn"><b>Cleveland Turkey Trot 5mi</b><div class="rx">Rematch of the first race · 10:20 faster than 2025 · new mile &amp; 1K bests</div></div><div class="rt">39:21<small>7:51/mi · HR 162</small></div></div>
       <div class="race-row hero"><div class="rd">Nov 1<br>2026</div><div class="rn"><b>Golden Gate Half</b><div class="rx">New half PR by 4:07 · beat Chas&rsquo;s 1:55 target · ~780 ft climb</div></div><div class="rt">1:54:31<small>8:41/mi · HR 165</small></div></div>
       <div class="race-row"><div class="rd">Jul 26<br>2026</div><div class="rn"><b>SF Half Marathon</b><div class="rx">First sub-2:00 — the previous PR</div></div><div class="rt">1:58:38<small>9:03/mi</small></div></div>
@@ -487,7 +489,9 @@
     var vD=Math.max(0,db(today,vienna)), gD=Math.max(0,db(today,gg));
     var RACES=[[new Date(2026,10,26),'Cleveland Turkey Trot','Thu · Nov 26, 2026','5 mi · fun run on the Thanksgiving trip'],
                [new Date(2027,0,10),'Hot Chocolate 15K','Sun · Jan 10, 2027','B race · Golden Gate Park · 15K start 8:10 AM'],
-               [new Date(2027,1,7),'SF Half Marathon','Sun · Feb 7, 2027','B race · Golden Gate Park + Great Highway · mostly flat']];
+               [new Date(2027,1,7),'SF Half Marathon','Sun · Feb 7, 2027','B race · Golden Gate Park + Great Highway · mostly flat'],
+               [new Date(2027,3,18),'Vienna City Marathon','Sun · Apr 18, 2027','The goal race · 9:00 AM start'],
+               [new Date(2027,9,17),'Detroit Free Press Marathon','Sun · Oct 17, 2027','Full marathon · into Windsor, Canada and back · 7:00 AM start']];
     var nx=RACES.filter(function(r){return db(today,r[0])>=0;})[0];
     if(nx){var nd=db(today,nx[0]);
       document.getElementById('n-name').textContent='Next: '+nx[1];

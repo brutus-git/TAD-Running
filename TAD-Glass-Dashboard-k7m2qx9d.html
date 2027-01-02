@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vienna Marathon Build</title>
+<meta name="claude:search" content="A marathon training dashboard with frosted-glass panels over a Golden Gate Bridge photo. Shows the countdown to Vienna, last night's recovery, recent runs, this week's plan, training load, mileage, fueling, races and open questions for the coach. Tap a run or a chart for details; a floating dock jumps between sections.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23bb0000%22/><path d=%22M4 9Q16 27 28 9M10 16v8M16 18v6M22 16v8M4 24h24%22 stroke=%22white%22 stroke-width=%222.2%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap">
+<!--
+  Glass version of the training dashboard. It holds no training data of its own:
+    data.json                              -> every number and chart
+    illness-1mcyzk90.json                  -> morning illness check
+    TAD-Training-Dashboard-x6j9szpy.html   -> plan, fueling, races, coach questions, commentary
+  So the daily refresh of those files keeps this page current with no extra work.
+  If headings or class names change in the original dashboard, check the readers under "original dashboard" below.
+-->
+<style>
+:root{color-scheme:dark;
+  --ink:#fff; --soft:#d3dde6; --dim:#aab9c6; --line:rgba(255,255,255,.14);
+  --glass:rgba(15,27,39,.60); --inset:rgba(255,255,255,.07); --solid:#182633;
+  --red:#e5484d; --redtext:#ff8f8f; --blue:#4a9fe0; --green:#a9c93a; --amber:#e9ad3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:#101c28}
+body{margin:0;color:var(--ink);font:400 15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+#sky{position:fixed;inset:0;height:100lvh;z-index:-1}
+#sky img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block;filter:brightness(.8) saturate(1.05)}
+#sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,20,34,.62),rgba(8,20,34,.12) 42%,rgba(8,20,34,.42))}
+main{max-width:1320px;margin:auto;padding:0 20px 120px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:15px;font-weight:600}
+h3{font-size:14px;font-weight:600;color:var(--soft)}
+b{font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.p{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);border:1px solid var(--line);border-top-color:rgba(255,255,255,.28);border-radius:22px;padding:18px 20px;grid-column:span 12;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.head span{font-size:13px;color:var(--dim);text-align:right}
+.num{font-size:46px;font-weight:350;font-stretch:112%;line-height:1;letter-spacing:-.02em}
+.num small,.v small{font-size:15px;font-weight:450;font-stretch:100%;letter-spacing:0;color:var(--soft);margin-left:5px}
+.say{color:var(--soft);font-size:14px;margin-top:8px;max-width:72ch}
+.chart{position:relative;width:100%;height:210px;margin-top:12px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text{fill:var(--dim);font-size:12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#0d1822;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:240px;opacity:0}
+details{margin-top:auto;padding-top:12px}
+summary{cursor:pointer;font-size:13.5px;font-weight:550;color:var(--soft);min-height:32px;display:flex;align-items:center;gap:7px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+details p{font-size:14px;color:var(--soft);margin:4px 0 8px;max-width:78ch}
+details b{color:var(--ink)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+@media(max-width:1020px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 6}.w{grid-column:span 12}}
+@media(max-width:720px){main{padding:0 12px 120px}.grid{gap:12px;margin-bottom:12px}.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.p{padding:16px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><picture><source media="(max-width:720px)" srcset="img/gg-half-2026-bridge.jpg"><img src="img/gg-bridge-wide.jpg" alt=""></picture></div>
+<main>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:34px 4px 26px;text-shadow:0 1px 14px rgba(6,16,28,.55)}
+h1{font-size:clamp(28px,4vw,44px);font-weight:650;font-stretch:108%;line-height:1.05;letter-spacing:-.02em}
+header p{color:#eef4f9;margin-top:8px}
+#days{font-size:clamp(76px,10vw,132px);font-weight:300;font-stretch:118%;line-height:.82;letter-spacing:-.05em}
+.cd{text-align:right;flex:none}.cd p{margin-top:12px}
+@media(max-width:720px){header{display:block;padding:26px 4px 0;min-height:52svh}.cd{text-align:left;margin-top:22px}}
+#err{background:#5b1216;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+</style>
+<header id="top">
+  <div><h1>Vienna Marathon Build</h1><p id="sub">Loading your training data</p></div>
+  <div class="cd"><div id="days">&nbsp;</div><p>days to Vienna, <span id="weeksout"></span></p></div>
+</header>
+<p id="err" hidden></p>
+
+<style>
+#cable{height:150px;margin-top:0}#cable text{font-size:13px;fill:var(--soft)}#cable .n{fill:#fff;font-weight:600}
+.ringrow{display:flex;gap:20px;align-items:center}
+#ring{width:128px;height:128px;flex:none}#ring text{fill:#fff;text-anchor:middle}
+.facts{flex:1;font-size:14px}.facts li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}.facts span{color:var(--soft)}.facts em{font-style:normal;color:var(--dim);font-size:13px;margin-left:6px}
+#nights{flex:1;min-height:84px}.facts div{white-space:nowrap}
+@media(max-width:720px){.ringrow{gap:14px}#ring{width:104px;height:104px}.trio{gap:8px}.trio>div{padding:9px 10px}.trio .v{font-size:19px}.trio small{font-size:13px;margin-left:3px}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.trio>div,.tile{background:var(--inset);border-radius:14px;padding:10px 12px}
+.trio span,.tile span{display:block;font-size:13px;color:var(--soft)}
+.v{font-size:24px;font-weight:450;font-stretch:108%;line-height:1.2}
+.effort{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.14);margin:30px 0 24px}
+.effort i{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
+.effort i::after{content:attr(data-l);position:absolute;top:22px;transform:translateX(-50%);left:0;font:400 12px Archivo,sans-serif;color:var(--dim);white-space:nowrap}
+.effort u{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--c)}
+#runbars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:auto}
+#runbars button{flex:1;height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end;cursor:pointer}
+#runbars button i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--c);opacity:.5}
+#runbars button:hover i{opacity:.8}#runbars [aria-pressed=true] i{opacity:1;box-shadow:0 0 0 2px #fff}
+</style>
+<section class="grid" id="today">
+  <div class="p">
+    <div class="head"><h2>The span to Vienna</h2><span>Each hanger is one week</span></div>
+    <div class="chart" id="cable"></div>
+    <p class="say" id="after"></p>
+  </div>
+  <div class="p s6">
+    <div class="head"><h2>Latest night</h2><span id="nightdate"></span></div>
+    <div class="ringrow"><svg id="ring" viewBox="0 0 128 128" role="img"></svg><ul class="facts" id="facts"></ul></div>
+    <div class="chart" id="nights"></div>
+    <p class="say" id="ill"></p>
+    <details data-note="recovery"><summary>Recovery notes</summary></details>
+  </div>
+  <div class="p s6">
+    <div class="head"><h2 id="runlabel">Last run</h2><span id="rundate"></span></div>
+    <div class="num" id="runmi"></div>
+    <p class="say" id="runname"></p>
+    <div class="trio"><div><span>Pace</span><div class="v" id="runpace"></div></div><div><span>Avg HR</span><div class="v" id="runhr"></div></div><div><span>Type</span><div class="v" id="runtype"></div></div></div>
+    <div class="effort" id="effort"></div>
+    <div id="runbars" role="group" aria-label="Last 14 runs by distance, oldest first. Choose one to see it."></div>
+    <div class="key" id="runkey"></div>
+  </div>
+</section>
+
+<style>
+.days li{display:grid;grid-template-columns:46px 1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.days li.now{background:var(--inset);margin:0 -12px;padding:10px 12px;border-radius:12px;border-color:transparent}
+.days li.now+li{border-color:transparent}
+.days time{font-size:13px;color:var(--dim);line-height:1.35}.days time b{display:block;color:var(--ink);font-size:14px}
+.days small{display:block;font-size:13px;color:var(--dim)}.days .off{color:var(--dim)}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--green);color:#17210a;display:grid;place-items:center}
+.tick svg{width:13px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.14);margin:14px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.next{font-size:22px;font-weight:550;line-height:1.25;margin:2px 0 4px}
+</style>
+<section class="grid" id="week">
+  <div class="p s7 w">
+    <div class="head"><h2 id="weekname">This week</h2><span id="weekmeta"></span></div>
+    <div class="num" id="weekmi"></div><div class="bar"><i id="weekbar"></i></div>
+    <ul class="days" id="days7"></ul>
+    <details id="lastwk"><summary>Last week</summary><ul class="days"></ul></details>
+  </div>
+  <div class="p s5 w">
+    <div class="head"><h2>Up next</h2><span id="nextday"></span></div>
+    <p class="next" id="nextrun"></p><p class="say" id="nextsub"></p>
+    <div class="head" style="margin-top:22px"><h2>Weekly mileage</h2><span>12 weeks</span></div>
+    <div class="chart" id="miles" style="flex:1;min-height:210px"></div>
+    <p class="say" id="milesay"></p>
+    <details data-note="plan"><summary>Plan notes</summary></details>
+    <details data-note="miles" style="margin:0;padding:0"><summary>Mileage notes</summary></details>
+  </div>
+</section>
+
+<section class="grid" id="load">
+  <div class="p s8 w">
+    <div class="head"><h2>Fitness and fatigue</h2><span id="tpdate">12 weeks</span></div>
+    <div class="trio" id="ff" style="margin-top:0"></div>
+    <div class="chart" id="pmc" style="height:240px"></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Fitness</span><span><i style="background:var(--red)"></i>Fatigue</span></div>
+    <p class="say" id="ramp"></p>
+    <details data-note="load"><summary>Load notes</summary></details>
+  </div>
+  <div class="p s4">
+    <div class="head"><h2>Marathon projection</h2><span>Kailo</span></div>
+    <div class="num" id="projnow"></div>
+    <p class="say" id="projsay"></p>
+    <div class="chart" id="proj" style="flex:1;min-height:190px"></div>
+  </div>
+  <div class="p s6">
+    <div class="head"><h2>Are easy days easy?</h2><span>Pace against heart rate</span></div>
+    <p class="say" id="easysay" style="margin:0"></p>
+    <div class="chart" id="scatter" style="height:250px"></div>
+    <div class="key"><span><i style="background:var(--green);border-radius:50%"></i>Easy and long</span><span><i style="background:var(--blue);border-radius:2px"></i>Workout</span><span><svg width="12" height="11" style="margin-right:6px"><path d="M6 0l6 11H0z" fill="#e5484d"/></svg>Race</span></div>
+    <details data-note="easy"><summary>Pacing notes</summary></details>
+  </div>
+  <div class="p s6">
+    <div class="head"><h2>Against sub-4:00 runners</h2><span>Miles a week, by weeks to race</span></div>
+    <p class="say" id="cohsay" style="margin:0"></p>
+    <div class="chart" id="cohort" style="height:250px"></div>
+    <div class="key"><span><i style="background:rgba(74,159,224,.35)"></i>Middle half of runners</span><span><i style="background:var(--blue)"></i>Median</span><span><i style="background:#fff;border-radius:50%"></i>You, 4-week average</span></div>
+    <details data-note="cohort"><summary>Cohort notes</summary></details>
+  </div>
+</section>
+
+<section class="grid" id="recovery">
+  <div class="p s4"><div class="head"><h2>HRV</h2><span>7-day average</span></div><div class="num" id="hrvn"></div><div class="chart" id="hrv" style="height:150px"></div></div>
+  <div class="p s4"><div class="head"><h2>Resting heart rate</h2><span>7-day average</span></div><div class="num" id="rhrn"></div><div class="chart" id="rhr" style="height:150px"></div></div>
+  <div class="p s4"><div class="head"><h2>Sleep</h2><span>Last 30 nights, hours</span></div><div class="num" id="slpn"></div><div class="chart" id="slp" style="height:150px"></div></div>
+  <div class="p s4"><div class="head"><h2>VO₂ max</h2><span>Garmin watch</span></div><div class="num" id="vo2n"></div><div class="chart" id="vo2" style="height:130px"></div><details data-note="vo2"><summary>VO₂ notes</summary></details></div>
+  <div class="p s8 w"><div class="head"><h2>Personal bests</h2></div><div class="tiles" id="pbs"></div></div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;flex:1}
+.tile{display:flex;flex-direction:column;justify-content:center;padding:14px}.tile .v{font-size:30px;margin:3px 0}
+.rows li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border:0}.rows time{font-size:13px;color:var(--dim)}.rows small{display:block;font-size:13px;color:var(--dim)}.rows .r{text-align:right;font-weight:600}
+.rows .r small{font-weight:400}@media(max-width:720px){.rows li{grid-template-columns:54px 1fr auto;gap:10px}.rows .r{max-width:76px}}
+ol{margin:0;padding:0;list-style:none}ol details{border-top:1px solid var(--line);padding:4px 0;margin:0}ol li:first-child details{border:0}ol summary{font-size:15px;min-height:46px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:450;color:var(--dim);font-size:13px}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:nth-child(2){white-space:normal;color:var(--soft);width:50%}td:first-child,th:first-child{padding-left:0}
+td i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--c)}
+@media(max-width:720px){th:nth-child(6),td:nth-child(6){display:none}td:nth-child(2){width:38%}}
+</style>
+<section class="grid" id="fuel">
+  <div class="p s5 w"><div class="head"><h2>Fueling</h2><span id="fuelasof"></span></div><div class="tiles" id="fueltiles" style="grid-template-columns:1fr 1fr"></div><details data-note="fuel"><summary>Fueling notes</summary></details></div>
+  <div class="p s7 w"><div class="head"><h2>Fuel for what’s coming</h2><span>Fuelin plan</span></div><ul class="rows" id="fuelnext"></ul></div>
+  <div class="p s6"><div class="head"><h2>Practice plan to April</h2></div><ul class="rows" id="fuelmap"></ul></div>
+  <div class="p s6"><div class="head"><h2>What past runs taught us</h2></div><ul class="rows" id="fuelhist"></ul></div>
+</section>
+<section class="grid" id="races">
+  <div class="p s6 w"><div class="head"><h2>Races</h2><span>Upcoming, then results</span></div><ul class="rows" id="racelist"></ul></div>
+  <div class="p s6 w"><div class="head"><h2>Recent runs</h2><span>Last 14</span></div><table><thead><tr><th>Date</th><th>Run</th><th>Miles</th><th>Pace</th><th>HR</th><th>Type</th></tr></thead><tbody id="runs"></tbody></table></div>
+</section>
+<section class="grid" id="chas">
+  <div class="p"><div class="head"><h2>Ask Chas</h2><span id="qn"></span></div><ol id="qs"></ol></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;z-index:10;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:24px;background:rgba(13,24,34,.72);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+nav a{color:var(--soft);text-decoration:none;font-size:11.5px;font-weight:550;width:50px;height:48px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:2px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:var(--inset)}nav a[aria-current]{background:#fff;color:#13202b}
+@media(min-width:721px){nav a{width:70px}}
+@media(max-width:380px){nav a{width:45px;font-size:11px}}
+</style>
+<nav aria-label="Sections">
+  <a href="#today"><svg viewBox="0 0 24 24"><path d="M3 7Q12 21 21 7M8 12.5V19M12 14v5M16 12.5V19M3 19h18M3 5v14M21 5v14"/></svg>Today</a>
+  <a href="#week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Week</a>
+  <a href="#load"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9M15 6h5v5"/></svg>Load</a>
+  <a href="#recovery"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z"/></svg>Sleep</a>
+  <a href="#fuel"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/></svg>Fuel</a>
+  <a href="#races"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Races</a>
+  <a href="#chas"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chas</a>
+</nav>
+<div id="tip" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), set=(i,t)=>{$(i).textContent=t};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RED='#e5484d',BLUE='#4a9fe0',GREEN='#a9c93a',AMBER='#e9ad3c';
+const KIND={Easy:GREEN,Long:GREEN,Workout:BLUE,Race:RED}, kc=k=>KIND[k]||GREEN;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const gap=(a,b)=>Math.round((b-a)/864e5), add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const md=d=>MON[d.getMonth()]+' '+d.getDate(), mdd=d=>DOW[d.getDay()]+', '+md(d);
+const mmss=v=>{let s=Math.round(v*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const last=a=>a[a.length-1], sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const today=new Date();today.setHours(0,0,0,0);
+const VIENNA=new Date(2027,3,18), GG=new Date(2026,10,1);
+
+/* ---------- charts ---------- */
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+'px';
+  tip.style.top=(e.clientY-r.height-16<8?e.clientY+18:e.clientY-r.height-16)+'px'}
+const hide=()=>{tip.style.opacity=0};addEventListener('scroll',hide,{passive:true});
+const painters=new Map(), sizer=new ResizeObserver(es=>es.forEach(e=>painters.get(e.target)?.()));
+/* o: n, lab(i), lines[{v,c,w,dash,fill,name}], band{lo,hi,c}, bars{v,c(i),name}, pts[{x,y,c,k,t}], ref{y,t}, min,max, fmt, xt[idx], tipx(i), x0,x1 (scatter), dots */
+function plot(id,label,o){const el=$(id);el.setAttribute('role','img');el.setAttribute('aria-label',label);
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const fmt=o.fmt||(v=>v), L=o.bare?0:34,R=o.r??10,T=12,B=o.nox?4:22;
+    const all=[...(o.lines||[]).flatMap(s=>s.v),...(o.bars?[0,...o.bars.v]:[]),...(o.band?[...o.band.lo,...o.band.hi]:[]),...(o.pts||[]).map(p=>p.y),...(o.ref?[o.ref.y]:[])].filter(v=>v!=null);
+    let lo=o.min??Math.min(...all),hi=o.max??Math.max(...all);
+    const raw=(hi-lo||1)/3,step=o.step||[1,2,5,10,15,20,25,50,100].find(s=>s>=raw)||raw;
+    if(o.min==null&&!o.bars)lo=Math.floor(lo/step)*step;if(o.max==null)hi=o.bare?hi:Math.ceil(hi/step)*step;
+    const y=v=>T+(hi-v)/(hi-lo)*(H-T-B), iw=W-L-R;
+    const x=o.pts?v=>L+(v-o.x0)/(o.x1-o.x0)*iw:o.bars?i=>L+(i+.5)/o.n*iw:i=>L+(o.n<2?.5:i/(o.n-1))*iw;
+    let s='';
+    if(!o.bare)for(let v=lo;v<=hi+1e-6;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity=".11"/><text x="0" y="${y(v)+4}">${fmt(v)}</text>`;
+    const path=(v,f)=>{let d='',pen=0;v.forEach((q,i)=>{if(q==null){pen=0;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(q).toFixed(1);pen=1});return d};
+    if(o.band)s+=`<path d="${path(o.band.hi)}${o.band.lo.map((q,i)=>[i,q]).reverse().map(([i,q])=>'L'+x(i)+' '+y(q)).join('')}Z" fill="${BLUE}" fill-opacity=".26"/>`;
+    if(o.ref)s+=`<line x1="${L}" x2="${W-R}" y1="${y(o.ref.y)}" y2="${y(o.ref.y)}" stroke="#fff" stroke-opacity=".75" stroke-dasharray="4 4"/><text x="${W-R}" y="${y(o.ref.y)-6}" text-anchor="end" style="fill:#fff">${o.ref.t}</text>`;
+    if(o.bars){const w=Math.min(34,iw/o.n-2);o.bars.v.forEach((v,i)=>{if(v==null)return;const h=Math.max(1,y(0>lo?0:lo)-y(v)),r=Math.min(4,w/2,h);
+      s+=`<path d="M${x(i)-w/2} ${y(v)+h}v${-(h-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${h-r}z" fill="${o.bars.c(i)}" fill-opacity="${o.bars.o?.(i)??1}"/>`})}
+    (o.lines||[]).forEach(l=>{s+=`<path d="${path(l.v)}" fill="none" stroke="${l.c}" stroke-width="${l.w||2}" stroke-opacity="${l.o||1}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if(l.end){const i=l.v.length-1;s+=`<circle cx="${x(i)}" cy="${y(l.v[i])}" r="4.5" fill="${l.c}" stroke="#182633" stroke-width="2"/>`}});
+    (o.pts||[]).forEach(p=>{const a=x(p.x),b=y(p.y);s+=p.k=='Race'?`<path d="M${a} ${b-7}l7 12h-14z" fill="${RED}" stroke="#182633" stroke-width="1.5"/>`:p.k=='Workout'?`<rect x="${a-4}" y="${b-4}" width="8" height="8" rx="1.5" fill="${BLUE}" stroke="#182633" stroke-width="1.5"/>`:`<circle cx="${a}" cy="${b}" r="4.5" fill="${GREEN}" stroke="#182633" stroke-width="1.5"/>`});
+    if(o.mark)s+=`<circle cx="${x(o.mark.i)}" cy="${y(o.mark.y)}" r="6.5" fill="#fff" stroke="#182633" stroke-width="2"/>`;
+    if(!o.nox)(o.xt||[]).forEach(t=>{const i=Array.isArray(t)?t[0]:t,l=Array.isArray(t)?t[1]:o.lab(t),a=x(i);s+=`<text x="${a}" y="${H-4}" text-anchor="${a<L+22?'start':a>W-R-22?'end':'middle'}">${esc(l)}</text>`});
+    s+='<line class="x" y1="8" stroke="#fff" stroke-opacity=".6" visibility="hidden"/>';
+    el.innerHTML=`<svg>${s}</svg>`;const cross=el.querySelector('.x');
+    el.onpointermove=el.onpointerdown=e=>{const bx=el.getBoundingClientRect(),px=e.clientX-bx.left,py=e.clientY-bx.top;
+      if(o.pts){let b,bd=1e9;o.pts.forEach(p=>{const d=Math.hypot(x(p.x)-px,y(p.y)-py);if(d<bd){bd=d;b=p}});return bd<30?showTip(e,b.t):hide()}
+      let i=o.bars?Math.floor((px-L)/iw*o.n):Math.round((px-L)/iw*(o.n-1));i=Math.max(0,Math.min(o.n-1,i));
+      cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('y2',H-B);cross.setAttribute('visibility','visible');showTip(e,o.t(i))};
+    el.onpointerleave=()=>{hide();cross.setAttribute('visibility','hidden')}};
+  painters.set(el,draw);sizer.observe(el);draw()}
+const every=(n,k)=>Array.from({length:k},(_,i)=>Math.round(i*(n-1)/(k-1)));
+
+/* ---------- data.json ---------- */
+function fromData(j,ill){const D=j.data,R=j.rec,upd=day(j.updated);
+  const left=Math.max(0,gap(today,VIENNA));set('days',left);set('weeksout',Math.round(left/7)+' weeks out');
+  const half=R.pb.find(p=>p.e=='Half');set('sub',`Updated ${md(upd)}${half?`. Half marathon best ${half.t}`:''}`);
+  /* last night */
+  const S=R.sleep,n=S.d.length,sc=last(S.score),hv=last(R.hrv.v),rv=last(R.rhr.v);
+  const dd=s=>{const[m,d]=s.split('-');return MON[m-1]+' '+ +d};
+  set('nightdate',dd(last(S.d)));
+  const C=2*Math.PI*54,col=sc>=80?GREEN:sc>=60?AMBER:RED;
+  $('ring').setAttribute('aria-label',`Garmin sleep score ${sc} out of 100`);
+  $('ring').innerHTML=`<circle cx="64" cy="64" r="54" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="11"/><circle cx="64" cy="64" r="54" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*(sc||0)/100} ${C}" transform="rotate(-90 64 64)"/><text x="64" y="70" font-size="38" font-weight="400">${sc??'–'}</text><text x="64" y="90" font-size="13" style="fill:#d3dde6">sleep score</text>`;
+  const prior=a=>{const p=a.slice(-8,-1).filter(v=>v!=null);return p.reduce((s,v)=>s+v,0)/p.length};
+  const hd=Math.round(hv-prior(R.hrv.v)),rd=Math.round(rv-prior(R.rhr.v)),hrs=last(S.h),p=last(D.pmc);
+  const same=d=>d?`${sign(d)} vs avg`:'on average';
+  $('facts').innerHTML=[['Sleep',`${Math.floor(hrs)}h ${String(Math.round(hrs%1*60)).padStart(2,'0')}m`,''],['HRV',hv+' ms',same(hd)],['Resting HR',rv+' bpm',same(rd)],...(ill?[['Illness check',ill.band,'score '+ill.score]]:[])].map(([a,b,c])=>`<li><span>${a}</span><div><b>${esc(b)}</b><em>${esc(c)}</em></div></li>`).join('');
+  if(ill)set('ill',`Illness check says: ${ill.advice.charAt(0).toLowerCase()+ill.advice.slice(1)} Bars are sleep scores; averages cover the seven nights before.`);
+  const k=Math.min(14,n),o=n-k;
+  plot('nights','Sleep score over the last 14 nights',{bare:1,nox:0,r:0,n:k,min:0,max:100,bars:{v:S.score.slice(o),c:i=>{const v=S.score[o+i];return v>=80?GREEN:v>=60?AMBER:RED},o:i=>i==k-1?1:.6},lab:i=>dd(S.d[o+i]),xt:[0,k-1],t:i=>`<b>${dd(S.d[o+i])}</b><br>Sleep score ${S.score[o+i]??'not recorded'}`});
+  /* runs */
+  const runs=D.recent,rb=runs.slice().reverse(),mx=Math.max(...rb.map(r=>r.mi));
+  const pick=i=>{const r=rb[i];set('runlabel',i==rb.length-1?'Last run':'Run');set('rundate',mdd(day(r.d)));
+    $('runmi').innerHTML=r.mi.toFixed(2)+'<small>mi</small>';set('runname',r.nm);$('runpace').innerHTML=esc(r.pace)+'<small>/mi</small>';$('runhr').innerHTML=r.hr+'<small>bpm</small>';set('runtype',r.k);
+    const pc=h=>Math.max(0,Math.min(100,(h-110)/70*100));const e=$('effort');e.style.setProperty('--c',kc(r.k));e.innerHTML=`<u style="width:${pc(r.hr)}%"></u><i style="left:${pc(145)}%" data-l="Easy cap 145"></i><i style="left:${pc(170)}%" data-l="170"></i>`;
+    e.setAttribute('role','img');e.setAttribute('aria-label',`Average heart rate ${r.hr}; easy cap 145, threshold 170`);
+    [...$('runbars').children].forEach((b,q)=>b.setAttribute('aria-pressed',q==i))};
+  $('runbars').innerHTML=rb.map(r=>`<button type="button" aria-label="${md(day(r.d))}, ${r.mi} miles, ${esc(r.k)}"><i style="--c:${kc(r.k)};height:${Math.max(6,r.mi/mx*100)}%"></i></button>`).join('');
+  [...$('runbars').children].forEach((b,i)=>b.onclick=()=>pick(i));pick(rb.length-1);
+  $('runkey').innerHTML=`<span>Last 14 runs, tap one</span><span><i style="background:${GREEN}"></i>Easy and long</span><span><i style="background:${BLUE}"></i>Workout</span>${rb.some(r=>r.k=='Race')?`<span><i style="background:${RED}"></i>Race</span>`:''}`;
+  $('runs').innerHTML=runs.map(r=>`<tr><td>${md(day(r.d))}</td><td>${esc(r.nm)}</td><td>${r.mi.toFixed(1)}</td><td>${esc(r.pace)}</td><td>${r.hr}</td><td><i style="--c:${kc(r.k)}"></i>${esc(r.k)}</td></tr>`).join('');
+  /* mileage */
+  const W=D.weeks,lw=last(W),open=gap(day(lw.w),upd)<7,full=open?W.slice(0,-1):W,avg=full.slice(-4).reduce((s,w)=>s+w.mi,0)/4;
+  $('weekmi').innerHTML=lw.mi+'<small>mi so far</small>';$('weekmi').dataset.mi=lw.mi;
+  plot('miles','Weekly miles for 12 weeks',{n:W.length,bars:{v:W.map(w=>w.mi),c:()=>RED,o:i=>open&&i==W.length-1?.5:1},lab:i=>md(day(W[i].w)),xt:every(W.length,4),t:i=>`<b>Week of ${md(day(W[i].w))}</b><br>${W[i].mi} mi${open&&i==W.length-1?' so far':''}`});
+  set('milesay',`Averaging ${avg.toFixed(1)} mi over the last four full weeks.${open?' The faded bar is this week, still in progress.':''}`);
+  /* load */
+  const P=D.pmc;$('ff').innerHTML=ffTiles([['Fitness',Math.round(p.ctl)],['Fatigue',Math.round(p.atl)],['Form',sign(Math.round(p.tsb))]]);
+  plot('pmc','Fitness and fatigue, last 12 weeks',{n:P.length,lines:[{v:P.map(q=>q.atl),c:RED,w:1.8,end:1},{v:P.map(q=>q.ctl),c:BLUE,w:2.6,end:1}],lab:i=>md(day(P[i].d)),xt:every(P.length,4),t:i=>`<b>${md(day(P[i].d))}</b><br>Fitness ${P[i].ctl}<br>Fatigue ${P[i].atl}<br>Form ${sign(P[i].tsb)}`});
+  const J=j.proj;set('projnow',last(J).lab);const hm=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0'),drop=J[0].min-last(J).min;
+  set('projsay',`${drop>0?drop+' minutes faster':Math.abs(drop)+' minutes slower'} than in ${J[0].t}${last(J).min<240?', and under four hours':''}.`);
+  plot('proj','Marathon projection over time',{n:J.length,lines:[{v:J.map(q=>q.min),c:GREEN,w:2.6,end:1}],ref:{y:240,t:'4:00'},step:10,fmt:hm,lab:i=>J[i].t,xt:[0,J.length-1],t:i=>`<b>${esc(J[i].t)}</b><br>${esc(J[i].lab)}`});
+  /* easy days */
+  const Q=D.scatter,ez=D.scatter.filter(q=>q.k=='Easy').slice().sort((a,b)=>a.d<b.d?-1:1).slice(-10),ok=ez.filter(q=>q.hr<=145).length;
+  set('easysay',`${ok} of your last ${ez.length} easy runs stayed at or under 145 bpm.${ok<ez.length/2?' Slow those days down.':''}`);
+  const xs=Q.map(q=>q.pace),x0=Math.floor(Math.min(...xs)*2)/2,x1=Math.ceil(Math.max(...xs)*2)/2;
+  plot('scatter','Each run by pace and average heart rate',{pts:Q.map(q=>({x:q.pace,y:q.hr,k:q.k,t:`<b>${md(day(q.d))}, ${esc(q.k)}</b><br>${q.mi} mi at ${mmss(q.pace)}/mi<br>HR ${q.hr}`})),x0,x1,ref:{y:145,t:'145 easy cap'},xt:[[x0,mmss(x0)+' faster'],[(x0+x1)/2,mmss((x0+x1)/2)],[x1,mmss(x1)+' slower']]});
+  /* cohort (fixed benchmark, same values as the original dashboard) */
+  const p25=[4.4,7.2,10,9.1,10.5,10.1,11,12.1,12.2,12.6,14.1,13.8,14.2,14.2,11.4,5.1],p50=[13.3,15.6,17.9,18.7,19.2,19.5,21,21.7,21.7,23.4,24.2,24.2,24.9,24,19.5,9.7],p75=[23.3,24.6,27.3,28.5,29.2,29.6,31.3,31.7,31.6,33.3,34.5,34.1,35.1,33.3,27.2,15.4];
+  const wk=Math.max(1,Math.min(16,Math.round(left/7))),ci=16-wk;
+  set('cohsay',`At ${avg.toFixed(0)} mi a week you’re ${avg>p75[ci]?'above the middle half':avg>p50[ci]?'above the median':avg>p25[ci]?'below the median':'below the middle half'} for ${wk} weeks out. The median peaks near 25.`);
+  plot('cohort','Your weekly miles against sub-4:00 marathon runners',{n:16,min:0,band:{lo:p25,hi:p75},lines:[{v:p50,c:BLUE,w:2.4}],mark:{i:ci,y:avg},lab:i=>16-i+' wks',xt:[0,5,10,15],t:i=>`<b>${16-i} weeks to race</b><br>Median ${p50[i]} mi<br>Middle half ${p25[i]}–${p75[i]} mi${i==ci?`<br>You ${avg.toFixed(1)} mi`:''}`});
+  /* recovery */
+  [['hrv',R.hrv,'ms',GREEN],['rhr',R.rhr,'bpm',BLUE]].forEach(([id,s,u,c])=>{$(id+'n').innerHTML=last(s.roll).toFixed(0)+`<small>${u}</small>`;
+    plot(id,id=='hrv'?'HRV by night with 7-day average':'Resting heart rate by night with 7-day average',{n:s.d.length,lines:[{v:s.v,c:'#fff',w:1,o:.38},{v:s.roll,c,w:2.6,end:1}],lab:i=>dd(s.d[i]),xt:[0,s.d.length>>1,s.d.length-1],t:i=>`<b>${dd(s.d[i])}</b><br>${s.v[i]??'–'} ${u}<br>7-day ${s.roll[i]??'–'}`})});
+  const m=Math.min(30,n),u=n-m,h=S.h.slice(u),ha=h.slice(-7).filter(v=>v!=null);
+  $('slpn').innerHTML=(ha.reduce((a,b)=>a+b,0)/ha.length).toFixed(1)+'<small>h, last 7 nights</small>';
+  plot('slp','Hours slept, last 30 nights',{n:m,step:4,bars:{v:h,c:i=>h[i]>=7?GREEN:h[i]>=6?AMBER:RED},lab:i=>dd(S.d[u+i]),xt:[0,m-1],ref:{y:7,t:''},t:i=>`<b>${dd(S.d[u+i])}</b><br>${h[i]??'–'} h${S.score[u+i]?'<br>Score '+S.score[u+i]:''}`});
+  const V=R.vo2;set('vo2n',last(V.v));plot('vo2','VO2 max over time',{n:V.v.length,lines:[{v:V.v,c:RED,w:2.6,end:1}],lab:i=>V.d[i],xt:[0,V.v.length-1],t:i=>`<b>${esc(V.d[i])}</b><br>${V.v[i]}`});
+  $('pbs').innerHTML=R.pb.map(q=>`<div class="tile"><span>${esc(q.e)}</span><div class="v">${esc(q.t)}</div><span>${esc(q.dt)}</span></div>`).join('')}
+const ffTiles=a=>a.map(([k,v])=>`<div><span>${k}</span><div class="v">${esc(v)}</div></div>`).join('');
+
+/* ---------- the span: GG Half tower to Vienna tower ---------- */
+function cable(races){const el=$('cable'),tot=gap(GG,VIENNA),at=d=>Math.max(0,Math.min(1,gap(GG,d)/tot)),now=at(today);
+  el.setAttribute('role','img');el.setAttribute('aria-label',`Golden Gate Half on Nov 1 to Vienna on Apr 18, ${Math.round(now*100)} percent crossed. `+races.map(r=>r.n+' '+md(r.d)).join(', '));
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const a=6,b=W-6,top=14,deck=H-44,sag=deck-top-14,X=t=>a+t*(b-a),Y=t=>top+sag*4*t*(1-t);
+    const seg=(f,g)=>{let s='';for(let i=0;i<=60;i++){const t=f+(g-f)*i/60;s+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}return s};let s='';
+    for(let w=7;w<tot;w+=7){const t=w/tot;s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(t)}" y2="${deck}" stroke="${t<=now?RED:'#fff'}" stroke-opacity="${t<=now?.95:.4}" stroke-width="1.4"/>`}
+    s+=`<path d="${seg(now,1)}" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><path d="${seg(0,now)}" stroke="${RED}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    s+=`<line x1="${a}" x2="${b}" y1="${deck}" y2="${deck}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><line x1="${a}" x2="${X(now)}" y1="${deck}" y2="${deck}" stroke="${RED}" stroke-width="5"/>`;
+    [[a,RED],[b,now>=1?RED:'#fff']].forEach(([q,c])=>s+=`<line x1="${q}" x2="${q}" y1="6" y2="${deck+6}" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`);
+    s+=`<text class="n" x="${a-4}" y="${H-18}">${W<520?'GG Half':'Golden Gate Half'}</text><text x="${a-4}" y="${H-2}">Nov 1</text><text class="n" x="${b+4}" y="${H-18}" text-anchor="end">Vienna</text><text x="${b+4}" y="${H-2}" text-anchor="end">Apr 18</text>`;
+    races.forEach(r=>{const q=X(at(r.d));s+=`<circle cx="${q}" cy="${deck}" r="6" fill="${r.d<=today?RED:'#182633'}" stroke="#fff" stroke-width="2.5"/><text class="n" x="${q}" y="${H-18}" text-anchor="middle">${esc(W<700?r.s:r.n)}</text><text x="${q}" y="${H-2}" text-anchor="middle">${md(r.d)}</text>`});
+    if(now>0&&now<1)s+=`<circle cx="${X(now)}" cy="${Y(now)}" r="8" fill="#fff" stroke="${RED}" stroke-width="4"/><text class="n" x="${X(now)}" y="${Y(now)-16}" text-anchor="middle">Today</text>`;
+    el.innerHTML=`<svg>${s}</svg>`};painters.set(el,draw);sizer.observe(el);draw()}
+
+/* ---------- original dashboard: plan, commentary, fueling, races, questions ---------- */
+function fromOriginal(html,updated){const doc=new DOMParser().parseFromString(html,'text/html'),upd=day(updated);
+  const tx=n=>(n?.textContent||'').replace(/\s+/g,' ').trim();
+  const rich=n=>[...n.childNodes].map(c=>c.nodeType==3?esc(c.data):c.nodeName=='B'?`<b>${esc(c.textContent)}</b>`:c.nodeName=='BR'?' ':esc(c.textContent)).join('').trim();
+  const head=t=>[...doc.querySelectorAll('section')].find(s=>tx(s.querySelector('h2')).toLowerCase().includes(t));
+  const near=s=>{const m=s.match(/([A-Z][a-z]{2}) (\d+)/);if(!m)return null;return[-1,0,1].map(k=>new Date(upd.getFullYear()+k,MON.indexOf(m[1]),+m[2])).sort((a,b)=>Math.abs(a-upd)-Math.abs(b-upd))[0]};
+  const missing=new Set();
+  const safe=(name,f)=>{try{f()}catch(e){missing.add(name);console.warn('Could not read',name,e)}};
+  safe('notes',()=>{const mile=head('weekly mileage'),cards=mile?[...mile.querySelectorAll('.chartcard')]:[];
+    const ns={recovery:head('recovery')?.querySelectorAll('.cnote'),load:head('form')?.querySelectorAll('.csub,.cnote'),miles:cards[0]?.querySelectorAll('.csub,.cnote'),cohort:cards[1]?.querySelectorAll('.csub,.cnote'),easy:head('easy days')?.querySelectorAll('.cnote'),vo2:head('vo')?.querySelectorAll('.csub'),plan:head('this block')?.querySelectorAll('.callout'),fuel:doc.querySelectorAll('#fueling .callout,#fueling .cnote')};
+    document.querySelectorAll('[data-note]').forEach(d=>{const q=[...(ns[d.dataset.note]||[])];if(!q.length){missing.add(d.dataset.note+' notes');d.remove()}else d.insertAdjacentHTML('beforeend',q.map(x=>`<p>${rich(x)}</p>`).join(''))})});
+  safe('load tiles',()=>{const f=[...doc.querySelectorAll('.fftile .v')].map(tx);if(f.length==3){$('ff').innerHTML=ffTiles([['Fitness',f[0]],['Fatigue',f[1]],['Form',f[2]]]);set('tpdate',tx(head('form').querySelector('.note')))}
+    const r=[...doc.querySelectorAll('.ramp span')].filter(s=>s.querySelector('.lbl')).map(s=>[tx(s.querySelector('.lbl')).replace('-day',' days'),tx(s.querySelector('b'))]);if(r.length)set('ramp','Fitness change: '+r.map(([a,b])=>`${b} over ${a}`).join(', ')+'.')});
+  safe('plan',()=>{const wk=[...head('this block').querySelectorAll('.week')].map(w=>{const h=tx(w.querySelector('h3')),st=near(h);return{h,st,li:[...w.querySelectorAll('li')].map((l,i)=>{const t=l.querySelector('.wk-title').cloneNode(true);const done=!!t.querySelector('.done'),off=!!t.querySelector('.off');t.querySelectorAll('.chip,.done,.today').forEach(x=>x.remove());return{d:add(st,i),t:tx(t),s:tx(l.querySelector('.wk-sub')),done,off}})}});
+    const row=x=>`<li class="${+x.d==+today?'now':''}"><time><b>${DOW[x.d.getDay()]}</b>${md(x.d)}</time><div class="${x.off?'off':''}">${esc(x.t)}<small>${esc(x.s)}</small></div>${x.done?'<span class="tick" role="img" aria-label="Done"><svg viewBox="0 0 12 10"><path d="M1 5l3.500 3.500L11 1" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></span>':'<span></span>'}</li>`;
+    const cur=wk.find(w=>gap(w.st,today)>=0&&gap(w.st,today)<7)||last(wk),prev=wk[wk.indexOf(cur)-1];
+    $('days7').innerHTML=cur.li.map(row).join('');set('weekname',cur==last(wk)||gap(cur.st,today)<7?'This week':'Week');set('weekmeta',md(cur.st)+' – '+md(add(cur.st,6)));
+    const pl=+(cur.h.match(/([\d.]+) mi/)||[])[1],mi=+$('weekmi').dataset.mi;if(pl){$('weekmi').innerHTML=mi+`<small>of about ${pl} mi</small>`;$('weekbar').style.width=Math.min(100,mi/pl*100)+'%'}
+    if(prev)$('lastwk').querySelector('ul').innerHTML=prev.li.map(row).join('');else $('lastwk').remove();
+    const nx=wk.flatMap(w=>w.li).find(x=>x.d>=today&&!x.off&&!x.done);
+    if(nx){const g=gap(today,nx.d);set('nextday',g==0?'Today':g==1?'Tomorrow':mdd(nx.d));set('nextrun',nx.t);set('nextsub',nx.s)}else{set('nextrun','Nothing left on this week’s plan');set('nextsub','Chas’s next week shows up after the morning refresh.')}});
+  let races=[];
+  safe('races',()=>{const rs=[...head('races').querySelectorAll('.race-row')].map(r=>{const rd=tx2(r.querySelector('.rd')),t=r.querySelector('.rt'),sm=tx(t.querySelector('small'));return{up:r.classList.contains('up'),rd,n:tx(r.querySelector('.rn b')),x:tx(r.querySelector('.rx')),t:tx(t).replace(sm,'').trim(),sm}});
+    $('racelist').innerHTML=rs.map(r=>`<li><time>${esc(r.rd)}</time><div><b>${esc(r.n)}</b><small>${esc(r.x)}</small></div><div class="r">${esc(r.t)}<small>${esc(r.sm)}</small></div></li>`).join('');
+    const af=rs.filter(r=>r.up&&new Date(r.rd)>VIENNA).map(r=>`${r.n}, ${md(new Date(r.rd))}`);set('after',af.length?'After Vienna: '+af.join('; '):'');
+    races=rs.map(r=>({d:new Date(r.rd),n:r.n.replace(/^SKECHERS /,'').replace('San Francisco','SF').replace(/ Marathon$/,''),up:r.up})).filter(r=>r.d<VIENNA&&(r.up||r.d.getFullYear()>2026)&&r.d>GG).map(r=>({...r,s:(r.n.match(/\d+K$/)||[r.n])[0]}))});
+  function tx2(n){const c=n.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(', '));return tx(c).replace(' ,',',')}
+  safe('fueling',()=>{const F=doc.querySelector('#fueling');set('fuelasof',(tx(F.querySelector('.note')).match(/as of .*/)||[''])[0].replace('as','As'));
+    $('fueltiles').innerHTML=[...F.querySelectorAll('.stat')].map(s=>{const v=s.querySelector('.v'),m=tx(v.querySelector('small'));return`<div class="tile"><span>${esc(tx(s.querySelector('.k')))}</span><div class="v">${esc(tx(v).replace(m,'').trim())}<small>${esc(m)}</small></div><span>${esc(tx(s.querySelector('.cx')))}</span></div>`}).join('');
+    const li=(a,b,c)=>`<li style="grid-template-columns:62px 1fr"><time>${esc(a)}</time><div>${b}<small>${esc(c)}</small></div></li>`;
+    const ti=l=>{const t=l.querySelector('.wk-title').cloneNode(true);t.querySelectorAll('.chip').forEach(x=>x.remove());return rich(t)};
+    $('fuelnext').innerHTML=[...F.querySelectorAll('#fuelNext li')].filter(l=>day(l.dataset.d)>=today).map(l=>li(md(day(l.dataset.d)),ti(l),tx(l.querySelector('.wk-sub')))).join('');
+    $('fuelmap').innerHTML=[...F.querySelectorAll('.week')][1]?[...[...F.querySelectorAll('.week')][1].querySelectorAll('li')].map(l=>li(tx(l.querySelector('.day b')),ti(l),tx(l.querySelector('.wk-sub')))).join(''):'';
+    $('fuelhist').innerHTML=[...F.querySelectorAll('.race-row')].map(r=>li(tx2(r.querySelector('.rd')),`<b>${esc(tx(r.querySelector('.rn b')))}</b>`,tx(r.querySelector('.rx')))).join('')});
+  safe('questions',()=>{const q=[...doc.querySelectorAll('.qcard')];set('qn',q.length+' open');$('qs').innerHTML=q.map(c=>`<li><details><summary>${esc(tx(c.querySelector('.qt')))}</summary><p>${esc(tx(c.querySelector('.qd')))}</p></details></li>`).join('')});
+  /* say so on the page if the original dashboard's layout changed and a section came back empty */
+  [['days7','plan'],['racelist','races'],['fueltiles','fueling'],['fuelnext','fueling'],['qs','questions'],['ramp','load tiles']].forEach(([i,n])=>{if(!$(i).textContent.trim()&&!(i=='fuelnext'&&doc.querySelector('#fuelNext li')))missing.add(n)});
+  if(missing.size)fail('These sections couldn’t be read from the original dashboard: '+[...missing].join(', ')+'. The numbers are still current.');
+  cable(races)}
+
+/* ---------- load ---------- */
+const get=(u,t)=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(u+' returned '+r.status);return r[t]()});
+const fail=m=>{$('err').hidden=false;set('err',m)};
+(async()=>{
+  const html=get('TAD-Training-Dashboard-x6j9szpy.html','text').catch(()=>null),ill=get('illness-1mcyzk90.json','json').catch(()=>null);
+  let j;try{j=await get('data.json','json')}catch(e){set('sub','');fail('The training numbers didn’t load. Check your connection and reload the page.');console.error(e);return}
+  fromData(j,await ill);const h=await html;
+  if(h)fromOriginal(h,j.updated);else{fail('The plan, fueling and race sections didn’t load. The numbers below are current.');cable([]);document.querySelectorAll('[data-note],#fuel,#races,#chas,#lastwk').forEach(e=>e.hidden=true)}
+})();
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+const spy=()=>{let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs.length-1;links.forEach((a,i)=>i==c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',spy,{passive:true});spy();
+}
+</script>
+</body>
+</html>
